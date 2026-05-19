@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你是哪个互联网网红？性格测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',Arial,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px}
+.card{max-width:600px;margin:0 auto;background:#fff;padding:40px 30px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.card h1{font-size:28px;color:#333;margin-bottom:20px;font-weight:700;text-align:center}
+.card h2{font-size:24px;color:#333;margin-bottom:25px;font-weight:700;text-align:center}
+.desc{font-size:15px;color:#666;line-height:1.8;margin-bottom:25px;text-align:center}
+.btn{display:block;width:100%;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;padding:14px;font-size:17px;border-radius:12px;cursor:pointer;font-weight:600;margin-top:20px}
+.btn:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pbar{height:6px;background:#eee;border-radius:10px;margin-bottom:20px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);transition:width .3s}
+.ptxt{font-size:13px;color:#999;margin-bottom:15px;text-align:center}
+.q{font-size:17px;color:#333;font-weight:600;line-height:1.6;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.opt{padding:14px;border:2px solid #eee;border-radius:10px;cursor:pointer;font-size:14px;color:#333;line-height:1.5;text-align:left;transition:all .2s;background:#fff}
+.opt:hover{border-color:#667eea;background:#f8f9ff}
+.opt.sel{border-color:#667eea;background:#eef;font-weight:600}
+.res{margin-bottom:20px;padding:18px;background:#f0f4ff;border-radius:14px;border-left:4px solid #667eea;text-align:left}
+.res h3{font-size:22px;color:#667eea;font-weight:700;margin-bottom:8px}
+.res .tp{font-size:15px;color:#764ba2;font-weight:600;margin-bottom:10px}
+.res p{font-size:14px;color:#666;line-height:1.7}
+.trk{margin:25px 0;padding:16px;background:#fff9e6;border-radius:10px;border-left:4px solid #ffc107;text-align:left}
+.trk .lb{font-size:12px;color:#ff9800;font-weight:600;margin-bottom:6px}
+.trk .nm{font-size:15px;color:#333;font-weight:600}
+.sbtn{display:inline-block;padding:10px 20px;border:2px solid #eee;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:#333;margin:5px;transition:all .2s}
+.sbtn:hover{border-color:#667eea;color:#667eea}
+</style>
+</head>
+<body>
+<div id="app" class="card"></div>
+<script>
+var questions=[
+{q:"Q1. 周末通常会怎么度过？",o:[
+["朋友说「走起」，我就冲，停不下来的社交狂人",[3,1,0,-1,3,-1,0]],
+["窝在家里就很开心，安静最治愈，谢谢再见",[-3,-2,0,0,-3,1,0]],
+["户外晒晒太阳，回家舒服躺平，平衡是艺术",[0,0,1,0,0,1,0]],
+["工作再休息，休息再工作，闲不住的小陀螺",[2,1,1,2,1,-1,1]]]},
+{q:"Q2. 工作/学习遇到挫折时的反应？",o:[
+["立刻重新站起来，「这算什么，我还能来」，越挫越勇",[3,2,-1,1,2,-1,1]],
+["停下来好好想想，反思反思，慢慢调整节奏",[-2,-1,3,2,-1,1,2]],
+["找朋友倾诉，一顿吐槽以后心里舒坦，靠人脉疗伤",[1,2,-1,0,1,0,0]],
+["列出原因分析表，制定恢复计划，理性到底",[0,0,3,2,-1,0,1]]]},
+{q:"Q3. 在朋友圈中的角色通常是？",o:[
+["聚会发起人，说走咱就走，自来熟的快乐源泉",[3,2,-1,-1,3,-1,0]],
+["深度倾听者，别人的树洞，安静陪伴的那个人",[-2,-2,1,0,-3,1,0]],
+["气氛调和剂，谁都能聊几句，左右逢源的老好人",[1,1,0,0,0,0,1]],
+["意见领袖，大家都听我的，天生就有话语权",[2,3,1,2,2,0,3]]]},
+{q:"Q4. 朋友做错事时，你会怎么劝告？",o:[
+["开门见山，「你这样不行」，敢说真话的直肠子",[1,3,0,0,2,-1,1]],
+["婉转暗示，讲讲别人的经历，温柔地引导他自己想通",[-1,-3,1,0,-2,2,0]],
+["摆事实讲道理，用例子说话，一步步展开分析",[0,1,3,1,0,0,1]],
+["先问问他的想法，让他自己发现问题，苏格拉底式的提问",[-1,-1,2,1,-1,1,2]]]},
+{q:"Q5. 看到不同意见时的第一反应是？",o:[
+["立刻怼回去，要跟你论个对错，一句话都让不了",[2,3,-1,0,2,-1,2]],
+["听听你说什么，各有各的理由呗，和平共处最重要",[-1,-2,0,0,-1,1,-2]],
+["深入讨论一下，逻辑推敲来推敲去，非要理出个所以然",[1,2,3,1,1,0,2]],
+["点头微笑，心里另有想法，表面和气心里有数",[-2,-3,-1,0,-2,1,0]]]},
+{q:"Q6. 如何在社交媒体上分享观点？",o:[
+["想说什么就说什么，一吐为快，不用顾虑太多",[2,3,-1,-1,3,-2,0]],
+["字斟句酌，点到为止，给自己留点神秘感",[-1,-3,1,1,-2,2,0]],
+["拿数据说话，摆事实讲证据，观点就是论文",[0,1,3,3,0,0,2]],
+["很少发言，大多数时候就是看热闹的那一个",[-3,-2,-1,0,-3,0,-1]]]},
+{q:"Q7. 做重大决定时，你会？",o:[
+["列出所有利弊，对比数据，理性分析得清清楚楚",[0,0,3,2,-1,0,2]],
+["听听心里的声音，凭直觉做决定，感觉对了就是对",[1,1,-3,-1,2,0,-1]],
+["问问朋友的意见，综合各方想法，再做决定",[1,1,1,0,0,0,0]],
+["翻翻过去的经验，找找有没有类似的案例参考",[-1,0,2,1,-1,0,1]]]},
+{q:"Q8. 看待问题时的角度是？",o:[
+["逻辑链条清晰，系统地分析，讲究科学严谨",[0,1,3,3,0,0,2]],
+["从情感出发，容易被打动，感受很重要",[1,1,-2,-1,1,1,-1]],
+["既看数据也看人心，力求全面客观",[0,0,2,1,0,1,0]],
+["常常有出人意料的想法，喜欢打破常规",[1,2,1,0,2,0,2]]]},
+{q:"Q9. 听故事时最在乎的是？",o:[
+["故事的逻辑通不通，论点成不成立，这很关键",[0,0,3,2,-1,0,1]],
+["故事能不能打动我，有没有戳到心里，感受为上",[1,2,-2,0,0,1,-1]],
+["故事里藏着什么人生道理，能不能学到东西",[0,0,2,2,0,1,1]],
+["故事新不新鲜，有没有意思，能不能开开眼界",[2,2,0,-1,2,-1,0]]]},
+{q:"Q10. 理想的工作或内容创作方向是？",o:[
+["深耕一个领域，做到专家级别，成为权威人士",[0,0,2,3,-1,0,2]],
+["什么都想试试，给大家带来欢笑，娱乐最重要",[3,3,-2,-2,3,-2,0]],
+["把复杂的东西讲得有趣，寓教于乐这才是绝活",[1,2,1,2,1,0,1]],
+["做自己喜欢的事，过程开心就行，不用太功利",[0,0,0,0,1,0,0]]]},
+{q:"Q11. 看到错误的知识传播时，你会？",o:[
+["忍不住出来纠正，要讲清楚正确的是什么",[1,3,1,3,2,0,2]],
+["哈哈一笑，这点小错不用较真",[1,-1,-2,-2,0,-1,-1]],
+["温柔地指出，还顺便推荐学习资源给别人",[-1,-2,1,2,-1,1,0]],
+["看看这个错有多严重，再决定要不要出手",[0,1,2,2,0,0,2]]]},
+{q:"Q12. 内容消费习惯中占比最大的是？",o:[
+["专业课程和深度分析，学习和提升最吸引我",[-1,0,3,3,-1,0,2]],
+["搞笑段子和娱乐八卦，开心最重要",[3,3,-2,-2,3,-2,0]],
+["生活分享和日常感悟，看别人怎么生活",[1,1,1,0,1,1,0]],
+["什么都看，全凭心情和兴趣",[0,0,0,0,0,0,0]]]},
+{q:"Q13. 对评价和批评的态度是？",o:[
+["我就是这样，爱我就接受全部，怎么样？",[2,2,-1,0,3,-1,2]],
+["听听意见，但改不改是我的自由，各有各的道理",[0,0,1,0,1,0,1]],
+["会反思一下，但还是要跟着自己的感受走",[0,1,1,0,0,0,1]],
+["很容易被影响，别人的话我都放在心上",[-2,-1,-1,0,-2,0,-3]]]},
+{q:"Q14. 穿搭和外表表达的方式是？",o:[
+["敢穿敢露敢折腾，与众不同就是我的招牌",[1,2,-1,0,3,0,0]],
+["舒服就行，简约低调最自在，不用太复杂",[-1,-2,0,0,-3,0,0]],
+["精心搭配，把气质和品质放第一位",[0,1,1,1,1,3,0]],
+["随意舒服就好，从不想太多，顺手拿起来穿",[1,0,-1,0,1,-2,0]]]},
+{q:"Q15. 在新圈子里的表现通常是？",o:[
+["快速融入，自来熟，很快就成了话题中心",[3,2,-1,0,3,-1,0]],
+["先观察观察，找到舒服的人再开放自己",[-3,-2,1,0,-3,1,0]],
+["礼貌有分寸，一步步建立信任和联系",[0,-1,0,1,0,1,0]],
+["跟着大家的节奏，不出众也不掉队",[0,0,0,0,0,0,0]]]},
+{q:"Q16. 对饮食的态度是？",o:[
+["讲究品质，注重营养搭配，吃什么都要精致一点",[0,0,1,1,0,3,0]],
+["吃得开心最重要，街边大排档也香喷喷",[2,2,-1,0,2,-3,0]],
+["喜欢探索新食材和新做法，吃饭是一场冒险",[1,1,1,1,1,1,0]],
+["看心情选择，精致和随意都可以，都挺好吃的",[0,0,0,0,0,-1,0]]]},
+{q:"Q17. 理想的生活风格是？",o:[
+["精致优雅，讲究品质，每天都要有格调",[-1,-1,1,1,0,3,0]],
+["简单幸福，接近自然，平凡充实最治愈",[-1,-1,0,0,-1,0,0]],
+["诗意美好，有点小资，日子要过得有意思",[0,0,1,0,0,2,1]],
+["自由随意，怎么开心怎么来，不被定义最舒服",[2,1,-1,0,2,-1,1]]]},
+{q:"Q18. 消费观念中最符合的是？",o:[
+["宁缺毋滥，只买最好的，质量永远第一",[0,0,1,1,0,3,0]],
+["物美价廉，性价比优先，用钱得花得值",[1,0,0,0,0,-2,0]],
+["好体验要付费，愿意为值得的东西买单",[0,0,1,1,1,1,1]],
+["看心情买，喜欢就买，不用太计较",[1,1,-1,0,1,-1,0]]]},
+{q:"Q19. 对流行和趋势的态度是？",o:[
+["我有我的想法，不跟风，自有一套逻辑",[0,2,1,1,1,1,3]],
+["新事物我愿意了解，但也会冷静思考",[0,0,2,0,0,0,1]],
+["大家都在玩我就跟着玩，流行就是真理",[2,2,-2,-1,2,-1,-3]],
+["有选择地跟风，合理的我就采纳，不合适的我就放弃",[0,1,1,1,0,0,1]]]},
+{q:"Q20. 当观点与大多数人不同时，你会？",o:[
+["站出来阐述理由，要让大家理解我的逻辑",[2,3,2,1,2,0,3]],
+["尊重不同想法，大家各有各的道理，和平共处",[-1,-2,0,0,-1,1,-1]],
+["先听听别人怎么想，说不定他们有道理",[-1,-1,1,0,-2,0,-3]],
+["保持沉默，懒得解释，各走各的路",[-3,-3,0,0,-3,1,-1]]]}
+];
+
+var celebs=[
+{n:"张雪峰",t:"人生导师",tr:"知识教育",s:[10,9,7,9,8,5,8],d:"热血、直言、充满煽动力，你能把枯燥的知识讲得让人热泪盈眶。你用激情点燃别人的梦想，拼一个春夏秋冬，换一生无悔青春。"},
+{n:"李子柒",t:"诗意隐者",tr:"生活百态",s:[2,2,5,6,1,9,6],d:"安静、优雅、不争不抢，你用一针一线、一粥一饭诠释生活的美学。你的世界很小，但很深。别人在喧嚣中奔跑，你在田园中冥想。"},
+{n:"东北雨姐",t:"东北大妞",tr:"搞笑娱乐",s:[9,10,4,2,10,2,7],d:"直率、粗粝、充满能量，你的快乐具有感染力。不讲究精致，只讲究真性情。开心最贵、率真最值钱。"},
+{n:"陶白白",t:"心理医生",tr:"内容分析",s:[6,7,9,9,7,7,10],d:"敏锐、深邃、有洞察力，你能看穿人心的秘密。你的评论常常让人恍然大悟。你就是那个说出真相的人。"},
+{n:"程十安",t:"精致范本",tr:"美妆颜值",s:[5,4,7,8,6,10,7],d:"温柔、精致、高级感满满，你就是生活品质的代言人。你不会大声嚷嚷，但你的每一个细节都在说话。"},
+{n:"疯狂小杨哥",t:"欢乐天使",tr:"搞笑娱乐",s:[9,8,2,1,9,2,5],d:"热情、搞笑、充满感染力，你的快乐是无处不在的。不需要深度，只需要让所有人笑得停不下来。"},
+{n:"考研刘晓燕",t:"学术严师",tr:"知识教育",s:[7,6,9,10,4,6,9],d:"专业、理性、讲究原则，你用数据和逻辑说话，从不空洞承诺。脚踏实地永远排在第一位。"},
+{n:"罗翔",t:"法律智者",tr:"知识教育",s:[6,7,9,10,5,7,9],d:"专业、有趣、有原则，你用幽默讲述法律，用理性守护底线。你不仅懂法，更懂人性。"},
+{n:"董宇辉",t:"文化带货人",tr:"带货",s:[7,7,8,8,5,8,7],d:"温和、有文化、懂煽情，你能把商品的故事讲得让人感动。既有才子的温柔，也有商人的精明。"},
+{n:"易梦玲",t:"温柔穿搭师",tr:"美妆颜值",s:[6,5,5,7,7,9,6],d:"感性、精致、很有气质，你的穿搭充满了诗意和温度。不是教人怎么贵，而是教人怎么美。"}
+];
+
+var cur=0,scores=[0,0,0,0,0,0,0],sel=-1;
+var app=document.getElementById("app");
+
+function showCover(){
+app.innerHTML='<h1>✨ 你是哪个互联网网红？</h1><p class="desc">20道趣味题目，发现你的网红人格！</p><button class="btn" id="go">立即开始测试</button>';
+document.getElementById("go").onclick=function(){cur=0;scores=[0,0,0,0,0,0,0];sel=-1;showQ()};
+}
+
+function showQ(){
+var q=questions[cur];
+var pct=Math.round((cur+1)/questions.length*100);
+var h='<div class="ptxt">第'+(cur+1)+'题 / 20题</div>';
+h+='<div class="pbar"><div class="pfill" style="width:'+pct+'%"></div></div>';
+h+='<div class="q">'+q.q+'</div><div class="opts">';
+for(var i=0;i<q.o.length;i++){
+h+='<div class="opt" data-i="'+i+'">'+q.o[i][0]+'</div>';
+}
+h+='</div><button class="btn" id="nxt" disabled>下一题</button>';
+app.innerHTML=h;
+sel=-1;
+var opts=document.querySelectorAll(".opt");
+for(var i=0;i<opts.length;i++){
+opts[i].onclick=function(){
+var idx=parseInt(this.getAttribute("data-i"));
+if(sel>=0){for(var j=0;j<7;j++)scores[j]-=questions[cur].o[sel][1][j]}
+sel=idx;
+for(var j=0;j<7;j++)scores[j]+=questions[cur].o[idx][1][j];
+var all=document.querySelectorAll(".opt");
+for(var k=0;k<all.length;k++)all[k].className="opt";
+this.className="opt sel";
+document.getElementById("nxt").disabled=false;
+}
+}
+document.getElementById("nxt").onclick=function(){cur++;if(cur<questions.length)showQ();else showRes()};
+}
+
+function showRes(){
+var sims=[];
+for(var i=0;i<celebs.length;i++){
+var d=0;
+for(var j=0;j<7;j++)d+=Math.pow(scores[j]-celebs[i].s[j],2);
+sims.push({i:i,v:1/(1+Math.sqrt(d)/10)});
+}
+sims.sort(function(a,b){return b.v-a.v});
+var t1=sims[0],t2=sims[1];
+var tot=t1.v+t2.v;
+var p1=Math.round(t1.v/tot*100),p2=Math.round(t2.v/tot*100);
+var c1=celebs[t1.i],c2=celebs[t2.i];
+var trkMap={"知识教育":"教育行业适合你，可以做讲师、内容创作者","生活百态":"生活方式内容最适合你，做好日常分享","搞笑娱乐":"搞笑娱乐赛道是你的天地，制造快乐吧","内容分析":"深度内容分析领域最适合你，发挥你的洞察力","美妆颜值":"美妆、穿搭、颜值赛道为你量身定制","带货":"直播带货或内容电商最适合你"};
+var h='<h2>✨ 你的测试结果</h2>';
+h+='<div class="res"><h3>'+p1+'% '+c1.n+'</h3><div class="tp">「'+c1.t+'」型</div><p>'+c1.d+'</p></div>';
+h+='<div class="res" style="border-left-color:#764ba2;background:#f5f0ff"><h3 style="color:#764ba2">'+p2+'% '+c2.n+'</h3><div class="tp" style="color:#667eea">「'+c2.t+'」型</div><p>'+c2.d+'</p></div>';
+h+='<div class="trk"><div class="lb">📱 适合你的赛道</div><div class="nm">'+(trkMap[c1.tr]||"多赛道发展")+'</div></div>';
+h+='<div style="text-align:center;margin:20px 0"><button class="sbtn" onclick="copyLink()">📋 复制链接</button><button class="sbtn" onclick="shareR()">📢 分享结果</button></div>';
+h+='<button class="btn" id="re">重新测试</button>';
+app.innerHTML=h;
+document.getElementById("re").onclick=showCover;
+}
+
+function copyLink(){navigator.clipboard.writeText(location.href).then(function(){alert("链接已复制！")}).catch(function(){alert("复制失败，请手动复制地址栏链接")})}
+function shareR(){if(navigator.share)navigator.share({title:"你是哪个互联网网红？",text:"我刚测出来自己是哪个网红，你也来试试！",url:location.href});else alert("请复制链接分享到微信、QQ等")}
+
+showCover();
+</script>
+</body>
+</html>
